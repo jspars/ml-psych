@@ -59,7 +59,15 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-m);
-		padding-block: var(--space-l);
+		/* Extra bottom room on small screens so the fixed ThemeFab (3rem + 1rem
+		   inset) never sits on top of the legal line at the document end. */
+		padding-block: var(--space-l) var(--space-xl);
+	}
+
+	@media (min-width: 48rem) {
+		.site-footer__inner {
+			padding-block: var(--space-l);
+		}
 	}
 
 	/* Stacked wordmark, theme-swapped: the light-theme band is navy

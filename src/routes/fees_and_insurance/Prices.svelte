@@ -1,50 +1,53 @@
 <script>
-    
+	/**
+	 * Session fees — v2 price cards built on the Card primitive (no media
+	 * header; the amount is the visual anchor, set in the display face).
+	 * Amounts are owner-owned content: update here only.
+	 */
+	import Card from '$lib/components/primitives/Card.svelte';
+
+	const prices = [
+		{ label: 'Individual sessions', amount: '$175' },
+		{ label: 'Couples sessions', amount: '$200' }
+	];
 </script>
 
-<main class="mx-5">
-	<div class="row row-cols-1 row-cols-md-2 mb-5 mx-auto text-center max-w-[600px]">
-		<div class="col">
-			<div class="card mb-4 rounded-3 shadow-sm">
-				<div class="card-header py-2 text-bg-dark">
-					<h4 class="my-0  text-2xl fw-light">Individual Sessions</h4>
-				</div>
-				<div class="card-body">
-                    <!-- <ul class="list-unstyled text-xl font-light mt-3 mb-4">
-                        <li>Intake</li>
-                    </ul>
-					<h1 class="card-title text-xl pricing-card-title">$175</h1> -->
-                    <!-- <hr> -->
-					<ul class="list-unstyled font-light">
-                        <!-- <li>Sessions</li> -->
-                    </ul>
-					<h1 class="card-title text-2xl fw-bolder pricing-card-title">$175</h1>
-				</div>
-			</div>
-		</div>
-		
-        <div class="col">
-			<div class="card mb-4 rounded-3 shadow-sm">
-				<div class="card-header py-2 text-bg-dark">
-					<h4 class="my-0 text-2xl fw-light">Couples Sessions</h4>
-				</div>
-				<div class="card-body">
-                    <!-- <ul class="list-unstyled text-xl font-light mt-3 mb-4">
-                        <li>Intake</li>
-                    </ul>
-					<h1 class="card-title text-xl pricing-card-title">$225</h1> -->
-					<!-- <hr> -->
-                    <ul class="list-unstyled text-xl font-light">
-                        <!-- <li>Sessions</li> -->
-                    </ul>
-					<h1 class="card-title text-2xl fw-bolder pricing-card-title">$200</h1>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	
-</main>
+<div class="prices">
+	{#each prices as price (price.label)}
+		<Card shadow>
+			<svelte:fragment slot="title">
+				<h3 class="prices__label">{price.label}</h3>
+			</svelte:fragment>
+			<svelte:fragment slot="body">
+				<p class="prices__amount">{price.amount}</p>
+			</svelte:fragment>
+		</Card>
+	{/each}
+</div>
 
 <style>
+	.prices {
+		display: grid;
+		gap: var(--space-s);
+		max-width: 34rem;
+	}
+
+	.prices__label {
+		font-size: var(--step-0);
+		font-weight: var(--weight-medium);
+		color: var(--text-muted);
+	}
+
+	.prices__amount {
+		font-family: var(--font-display);
+		font-size: var(--step-3);
+		font-weight: var(--weight-bold);
+		line-height: var(--leading-tight);
+	}
+
+	@media (min-width: 40rem) {
+		.prices {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 </style>
