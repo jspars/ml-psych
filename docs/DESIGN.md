@@ -303,8 +303,8 @@ src/lib/
 ├── components/
 │   ├── primitives/    # Button, Card, Icon, Container, Section, Prose, ThemeIcon
 │   ├── layout/        # Header, Footer, Nav, SkipLink, PageShell, ThemeFab
-│   └── sections/      # Hero, ServiceGrid, AffirmingBanner, CTA
-├── data/              # site.js, nav.js, services.js, copy.js
+│   ├── sections/      # Hero, ServiceGrid, PageHeader, Faq, CTA (AffirmingBanner pending)
+├── data/              # site.js, nav.js, services.js, publications.js, copy.js
 └── utils/             # a11y.js, motion.js
 ```
 
