@@ -1,19 +1,12 @@
 <script>
-    import PageHeader from '$lib/components/PageHeader.svelte';
-    import Faq from '$lib/components/Faq.svelte';
-
+	/**
+	 * FAQ — v2. The v1 Bootstrap accordion (Faq.svelte, JS-driven) is replaced
+	 * by the native disclosure list in the Faq section.
+	 */
+	import PageHeader from '$lib/components/sections/PageHeader.svelte';
+	import Faq from '$lib/components/sections/Faq.svelte';
 </script>
-<PageHeader backgroundImage="/images/psypact-header.png" headerText="Frequently Asked Questions" />
 
+<PageHeader title="Frequently Asked Questions" />
 
-<section class="container max-w-[1000px] min-h-[45vh]">
-    <div class="mx-auto">
-        <Faq />
-	</div>
-	
-    
-</section>
-
-<style>
-
-</style>
+<Faq />
