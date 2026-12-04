@@ -186,9 +186,12 @@ Every card follows `@skill:taskmaster` exactly. Non-negotiables on this board
   Long-horizon; complete → Review (`eab308`); accepted → Done (`15803d`).
 - **Claim identity = assignee.** Unassigned cards have no assignee. Whoever
   takes the card assigns themselves and moves it to In progress.
-  _(Gap, 2026-12-04: there is no dedicated Figma bot user yet. Until jason
-  creates one, the Figma agent claims as jason and says so in the card —
-  never silently pretend to be someone else.)_
+  The Figma agent is the bot user **Figma.js** (`bot-figma`); the PM is
+  **P.js** (`bot-pjman`, user 7). _Status 2026-12-04: the Figma.js token
+  exists but is under-scoped — it can read `projects` and `labels`, and 403s on
+  every task, comment, assignee and bucket route. Until it is re-minted the
+  agent cannot read the card it is claiming; do not start Figma work on the
+  strength of that token._
 - **WIP ≤ 2** for the Figma agent, same as hermes.
 - **Evidence goes in the card comment**, not chat: node links, `get_screenshot`
   output, build output, what was verified vs assumed.
