@@ -216,12 +216,13 @@ Every card follows `@skill:taskmaster` exactly. Non-negotiables on this board
   Long-horizon; complete → Review (`eab308`); accepted → Done (`15803d`).
 - **Claim identity = assignee.** Unassigned cards have no assignee. Whoever
   takes the card assigns themselves and moves it to In progress.
-  The Figma agent is the bot user **Figma.js** (`bot-figma`); the PM is
-  **P.js** (`bot-pjman`, user 7). _Status 2026-12-04: the Figma.js token
-  exists but is under-scoped — it can read `projects` and `labels`, and 403s on
-  every task, comment, assignee and bucket route. Until it is re-minted the
-  agent cannot read the card it is claiming; do not start Figma work on the
-  strength of that token._
+  The Figma agent is the bot user **Figma.js** (`bot-figma`, user 8); the PM is
+  **P.js** (`bot-pjman`, user 7). Verified 2026-12-04 on project 16: Figma.js
+  can read the project/buckets/view/tasks/labels/comments and can create and
+  update tasks, comment, assign itself and move buckets. Two things were needed
+  and both bit once — **the bot must be a member of the project**, not merely
+  scoped, and the token must be the live one (a revoked token answers `401`
+  where an unshared project answers `403`).
 - **WIP ≤ 2** for the Figma agent, same as hermes.
 - **Evidence goes in the card comment**, not chat: node links, `get_screenshot`
   output, build output, what was verified vs assumed.
@@ -402,16 +403,14 @@ board. Cards are the only handoff channel; do not carry scope in chat.
    recorded (§2); the MCP grant cannot list files (REST `/v1/me` → 403 "Invalid
    scope") and the desktop browser is not signed into Figma, so a pasted URL is
    the only route in.
-3. **Figma.js token** — re-minted, but the value on disk is still the revoked
-   one (401). Drop the new token into `~/.secrets/opencode_mcp_keys` line 2, and
-   remember the bot must also be a **member of the project**, not just scoped:
-   the first token looked broken (403 on every route) purely because it was not
-   shared with the project. It is shared now.
-4. Re-scope [lawsonpsych #15](https://vikunja.home.arpa/tasks/282): the Card
+3. Re-scope [lawsonpsych #15](https://vikunja.home.arpa/tasks/282): the Card
    renames are `use_figma` work, the Button "component set" does not exist (30
    loose frames), and the Content variant property it asks to confirm was never
    built. Its stroke-inside pass is real and measurable (`5:10`, `5:11`, `5:14`
    are 103×46 against the 100×43 target).
-5. Publish `Primitives` as a library on the Professional team
+4. Publish `Primitives` as a library on the Professional team
    (`team::1691604363165728958`) — needed before `search_design_system` or Code
    Connect is worth anything.
+5. Tidy `~/.secrets/opencode_mcp_keys`: the Figma.js token appears on lines 3–10
+   (eight identical copies) alongside the revoked one on line 2. Keep one line,
+   delete the rest, and remove the revoked value.
