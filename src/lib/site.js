@@ -17,9 +17,7 @@ export const ROUTES = [
   'contact',
   'faq',
   'fees_and_insurance',
-  'my_approach',
   'privacy',
   'psypact',
-  'publications',
-  'resources'
+  'publications'
 ];
