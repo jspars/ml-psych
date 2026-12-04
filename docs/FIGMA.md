@@ -1,0 +1,370 @@
+# Figma on ml-psych — binding working agreement
+
+**Status:** binding (2026-12-04). This is not a tutorial. It is the rulebook the
+PM agent files cards against and the Figma agent works inside. If a card
+contradicts this document, the card is wrong and gets rewritten.
+
+**Authority order.** Figma's own documentation is gospel:
+
+- Server docs: <https://developers.figma.com/docs/figma-mcp-server/>
+- Tools reference: <https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/>
+- Write to canvas: <https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/>
+- Rate limits & access: <https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/>
+- Skills (served by the server): `skill://figma/figma-use/SKILL.md`,
+  `skill://figma/figma-design-to-code/SKILL.md`,
+  `skill://figma/figma-generate-design/SKILL.md`
+
+Where this document and the official docs disagree, **the official docs win** and
+this file is edited in the same working session. This file adds project policy;
+it never overrides a Figma limitation.
+
+Companions that are also binding: `docs/DESIGN.md` (design spec),
+`src/styles/_tokens.scss` (token truth), `@skill:ml-psych`, `@skill:taskmaster`,
+`@skill:phi-discipline`.
+
+---
+
+## 1. What Figma is for on this project
+
+Figma is the **design-side source of truth for reusable visual units**: the
+token mirror, the primitives (Card, Button, and whatever else earns a
+component), and the section-level artwork that the Svelte build implements.
+
+It is used for four things and nothing else:
+
+1. **Primitive anatomy** — the slot/sizing/spacing model of a component, so
+   `Card.svelte` and `Card/Light` cannot drift apart.
+2. **Section composition** — how Hero, ServiceGrid, PageHeader, Faq, CTA are
+   arranged, at both breakpoints.
+3. **Token mirror** — Figma Variables imported from `docs/figma/*.json`, so a
+   designer sees the same palette and type scale the code uses.
+4. **Visual review surface** — a place jason can look at a section without
+   running the build.
+
+### Out of scope — do not use Figma for these
+
+- **Content authoring.** Copy lives in `src/lib/data/`. Figma text layers are
+  placeholders; a Figma-approved string is never automatically production copy
+  (the Card bodies are the cautionary example — two of three are agent drafts).
+- **Being a second sitemap.** `ROUTES` in `src/lib/site.js` is the sitemap.
+  A Figma page named `/resources` does not create a route.
+- **Any patient/member data, screenshots of portals, or clinical flows.** PHI
+  never enters Figma. `@skill:phi-discipline` applies to Figma text layers and
+  to every card that touches them.
+- **Image generation.** `generate_image` and `generate_vector_illustration`
+  spend AI credits and produce unbranded art. Brand imagery is jason's call and
+  arrives as an approved asset, not a prompt.
+- **Net-new fonts, colours, or icon sets.** The palette and faces are settled
+  (see §3, §4). "It looked better" is not a reason.
+- **Figma Make, code layers, shaders, generative plugins, Weave.** Wrong tool
+  for a static marketing site; all are denied in §8.
+
+---
+
+## 2. Files — one design file, no per-task sprawl
+
+| File | Purpose | fileKey |
+| :--- | :--- | :--- |
+| `Primitives` | token mirror + Card/Button component sets | _record from URL once jason supplies it_ |
+| `ml-psych (sections)` | section frames, one page per section | _record from URL once it exists_ |
+
+Rules:
+
+- **One file per purpose, a page per unit.** Never `create_new_file` for a task;
+  it lands in drafts and fragments the source of truth. New files are jason's
+  hands only.
+- **Every card carries its `fileKey` and `nodeId`.** The remote server cannot
+  see your Figma selection — a link in the prompt is the only targeting
+  mechanism, so it belongs in the card, not in chat.
+- fileKey comes from the URL: `figma.com/design/:fileKey/:name?node-id=1-2`
+  → fileKey `:fileKey`, nodeId `1:2` (hyphens become colons).
+- **Duplicate before a risky pass.** There is no undo API. A bulk rename or a
+  30-variant restroke is done on a duplicate page, verified, then applied.
+
+---
+
+## 3. Tokens — code is the truth, Figma mirrors it
+
+`src/styles/_tokens.scss` is the source. `docs/figma/*.json` (DTCG) is the
+export, and Figma Variables are the mirror. Direction of flow is one-way:
+**code → JSON → Figma.** A variable invented in Figma does not become a token.
+
+- Two collections, exactly as `docs/figma/README.md` describes:
+  - **Colour/space/radius/layout** — modes `Light` / `Dark`, imported from
+    `tokens.light.json` then `tokens.dark.json`.
+  - **Typography** — modes `Desktop` / `Mobile`, from `typography.*.json`.
+    Separate collection on purpose: its modes mean viewport, not theme.
+- **`Import mode` patches, it never creates.** Duplicate the mode first; that
+  step is mandatory, not stylistic.
+- **Layers bind variables, never raw hex.** A fill typed as `#B5B49A` is a bug,
+  same as `var(--sage)` in a component is a bug. Both are the palette leaking
+  past the semantic layer.
+- **Semantic over raw, on both sides.** Components and layers reference
+  `surface-raised`, `text-muted`, `border` — not `paper`, `sage-deep`, `sage`.
+  If a semantic token is missing, add the alias in `_tokens.scss` first, then
+  re-export, then import. Never invent the alias in Figma.
+- `--sage` and `--lavender` are **decorative only**, never text. Anything
+  legible uses the `-deep` variant. This is an AA gate, not a preference.
+
+---
+
+## 4. Palette and typography — do not improvise
+
+Raw palette (the whole of it): `ink #3A3961`, `ink-deep #26243A`,
+`sage #B5B49A`, `sage-deep #65644E`, `cream #E5E3DE`, `paper #F2F1EC`,
+`lavender #8B7FB8`, `lavender-deep #5F5488`, plus `border-strong #7C7A72`.
+
+Faces: **Playfair Display** (display, 600/700) and **Inter** (body, 400/500/600).
+The Brittany signature is an **image asset**, never a font.
+
+- **Fonts must be uploaded to the Figma account**, not merely installed on the
+  Mac. A font that exists only locally is unavailable to the MCP server and
+  every text write fails. If `loadFontAsync` cannot resolve a face, the fix is
+  in Figma's account settings, not in the code.
+- The type scale is the six `--step-*` clamps. A designer does not add a
+  "step-2.5"; a new step is a token change with a DESIGN.md edit.
+- Light and dark are token modes, not separate artboards. There is no `theme`
+  prop anywhere.
+
+---
+
+## 5. The build ladder — how work is sized
+
+This is the rule that makes cards writable by an agent and reviewable by a
+human. Every visual unit on this project sits on exactly one rung.
+
+| Level | Name | Examples | Lives in | Figma |
+| :--- | :--- | :--- | :--- | :--- |
+| **L0** | Token | `surface-raised`, `step-3` | `_tokens.scss` → `docs/figma/*.json` | Variables |
+| **L1** | Primitive / atom | Button, Card, Icon | `src/lib/components/primitives/` | component set, own page |
+| **L2** | Compound primitive | Container, Section, Prose | `src/lib/components/primitives/` | frame with slots |
+| **L3** | Section | Hero, ServiceGrid, PageHeader, Faq, CTA | `src/lib/components/sections/` | one frame per breakpoint |
+| **L4** | Page / route | `/faq`, `/fees_and_insurance` | `src/routes/<route>/` | assembled frame, by reference |
+| **L5** | Flow | intake → contact → HushMail | nowhere in Figma Design | FigJam, research only |
+
+**The composition rule.** A level-N artifact may only be built from
+level-(N−1) parts. A section is assembled from primitives, never from raw
+rectangles. A page is assembled from section *instances*, never redrawn. If a
+section needs a part that does not exist yet, that part becomes its own L1/L2
+card and the section card is `blocked: task:<that card>`.
+
+**The chunk test.** A work chunk is correctly sized when a reviewer can accept
+or reject it **without looking at any other unreviewed work**. Small chunks
+compose: token → primitive → section → page. Small pieces are assembled into
+bigger pieces; bigger pieces are assembled into sections; sections make pages.
+Nobody builds a page in one pass, and nobody ships a "small" chunk that only
+makes sense once three other chunks land.
+
+**One card = one rung = one artifact.** Card types that are allowed:
+
+- one L1 primitive (both sides: Figma anatomy + Svelte component)
+- one L2 compound primitive
+- one L3 section (per breakpoint pair; light+dark are modes, not extra cards)
+- one mechanical hygiene pass that touches one rung only (e.g. "restroke the
+  Button variants", "rename the Card sets") — these are *passes*, not ladders,
+  and they still name their rung
+- one L4 page assembly, only after every section it needs is `done`
+
+Forbidden: "build the homepage", "restyle the site", "match Figma to code" with
+no node, "fix the design system".
+
+---
+
+## 6. Cards — taskmaster rules, applied here
+
+Every card follows `@skill:taskmaster` exactly. Non-negotiables on this board
+(`lawsonpsych.com`, project 16, view 70):
+
+- **Contract block, fenced, at the top**, five fields, filled at create:
+  `next` / `owner` / `blocked` / `area` / `done-when`. No `unknown`, no
+  "TBD". A field you cannot fill means the card is not ready to file.
+- `area:` matches the card's area label — `website` for design+code work that
+  ships on the site, `practice-ops` only when it is admin tooling.
+- Labels: `type:design` for Figma-side work, `layer:frontend` when Svelte lands
+  in the same card, `who:jason` when his hands are required.
+- **Lane is derived.** `blocked: none` → Unassigned/Assigned; any real blocker →
+  Long-horizon; complete → Review (`eab308`); accepted → Done (`15803d`).
+- **Claim identity = assignee.** Unassigned cards have no assignee. Whoever
+  takes the card assigns themselves and moves it to In progress.
+  _(Gap, 2026-12-04: there is no dedicated Figma bot user yet. Until jason
+  creates one, the Figma agent claims as jason and says so in the card —
+  never silently pretend to be someone else.)_
+- **WIP ≤ 2** for the Figma agent, same as hermes.
+- **Evidence goes in the card comment**, not chat: node links, `get_screenshot`
+  output, build output, what was verified vs assumed.
+- **PHI gate** before any comment, card or Figma text write.
+
+### Required card shape for Figma work
+
+````md
+```
+next:       <imperative physical action — "rename the two Card component sets">
+owner:      agent
+blocked:    none
+area:       website
+done-when:  <verifiable by a stranger, e.g. "Primitives file shows Card/Light and
+            Card/Dark sets; get_metadata on page 1 lists both names">
+```
+
+**Level:** L1 (Card) · **File:** `Primitives` · fileKey `…` · node `2:2`
+**Breakpoints:** desktop + mobile · **Modes:** light + dark
+**Out of scope for this card:** <what a reader would otherwise assume>
+
+Acceptance:
+- [ ] anatomy matches DESIGN.md §4.2 slot model
+- [ ] variables bound, zero raw hex
+- [ ] screenshot attached to the card
+- [ ] code side: `Card.svelte` unchanged / updated (say which)
+````
+
+A card without fileKey, node, level and acceptance criteria is not workable and
+goes back to Assigned.
+
+---
+
+## 7. Operating the MCP server (gospel-aligned)
+
+- **Session first.** Once the fileKey is known, `create_session(fileKey,
+  description)` before any file tool — for read-only work too. Pass the returned
+  `sessionId` unchanged on every later call, including across files.
+- **Skill before tool.** `use_figma` requires the `figma-use` skill loaded
+  first; `get_design_context` requires `figma-design-to-code`;
+  `generate_diagram` requires `figma-generate-diagram`. Load them from
+  `skill://figma/<name>/SKILL.md` via `read_mcp_resource` and pass
+  `skillNames: "resource:<name>"` so the call is logged honestly.
+- **Link in every prompt.** The remote server cannot read your Figma selection.
+  Every read prompt carries a file or selection URL.
+- **Read the outline before the design.** `get_metadata` first (lightweight XML,
+  cheap), then `get_design_context` on the one node you actually need. Do not
+  select a whole page and ask for everything.
+- **Write in small steps.** Variables → components → layout, checking between
+  steps. This is the same chunking as §5 and it is also Figma's own advice.
+- **`use_figma` cannot add images.** Images arrive via `upload_assets`
+  (`download_assets` first to move them between files).
+- **48,000 UTF-8 bytes per call.** If a read is too big, narrow the node.
+- **Rate limits** (`rate-limits-access`): read tools are quota'd, write tools
+  (`use_figma`, `create_new_file`, `add_code_connect_map`, `whoami`) are not.
+  The published table gives a Starter plan **no** read quota (Full seat =
+  "—"), yet on 2026-12-04 reads, writes and file creation all succeeded on
+  this account at team `team::1262283393933406782`. Treat the quota as real but
+  unenforced-for-now: **probe once per session** (one `get_metadata`), and if
+  calls start failing with plan/access errors, stop and tell the PM — do not
+  burn a retry loop.
+- **Capability probe, 2026-12-04:** `create_new_file` → ok; `create_session` +
+  `get_metadata` → ok; `use_figma` write (frame + text) → ok. A throwaway file
+  `ml-psych MCP capability probe (safe to delete)` was left in drafts because
+  the server has no delete tool — jason deletes it manually.
+
+---
+
+## 8. Tool allow / deny
+
+| Tool | Policy |
+| :--- | :--- |
+| `get_metadata`, `get_screenshot`, `get_design_context` | **allowed** — the normal read path |
+| `get_variable_defs`, `get_libraries`, `search_design_system` | **allowed** — use before creating anything |
+| `get_comments`, `get_figjam` | allowed (comments are review input) |
+| `use_figma` | **allowed with the `figma-use` skill loaded** |
+| `upload_assets`, `download_assets` | allowed — approved assets only |
+| `create_new_file` | **denied** unless the card says so and jason approved |
+| `create_branch` | denied (Organization/Enterprise only; not our plan) |
+| `generate_image`, `generate_vector_illustration` | **denied** — credits + brand |
+| `generate_figma_design`, `html_to_figma`, `send_code_to_figma` | **denied** — produces flat layers that bypass the design system; the Svelte build is the truth |
+| shaders, generative plugins, `send_figma_design`/Weave/Make | **denied** — out of scope (§1) |
+| `get_code_connect_*`, `add_code_connect_map` | deferred until a component set is stable and published |
+| the old Talk-to-Figma bridge (`talk-to-figma__*`) | **retired** — see §11 |
+
+---
+
+## 9. Figma ↔ code contract
+
+A unit is **done** only when both sides exist and agree:
+
+- Figma: the component/frame with variables bound, light+dark modes, mobile+
+  desktop, named per `Primitives / Card` convention.
+- Code: the Svelte component with semantic tokens only, new file (v2 components
+  are brand-new files — never edit v1: `Navbar.svelte`, root `PageHeader.svelte`,
+  `NewHero`/`OldHero`, `CardGroup`).
+- Agreement: anatomy names match props; spacing comes from the token scale, not
+  from matching pixels by eye.
+
+Hard limits that survive any Figma change:
+
+- **`/privacy` copy is frozen** — restyle only, byte-identical.
+- Never commit to `prod`; v2 work lands on `redesign/tokens`.
+- No `svelte-check`. Verify with `npm run build` (+ `npm run lint`).
+- No third-party runtime requests. The HushMail embed on contact is the one
+  sanctioned exception.
+
+---
+
+## 10. PM review checklist
+
+Before a Figma card leaves Review:
+
+1. `fileKey` and node in the card resolve to the thing described.
+2. The rung is right — an L1 card did not smuggle in a section, a section card
+   did not redraw primitives.
+3. Zero raw hex in the touched layers; variables bound; both modes shown.
+4. Fonts resolved (no fallback face in the screenshot).
+5. Evidence present: screenshot + the tool output that proves the change
+   (`get_metadata` listing the renamed sets, `get_variable_defs` showing bindings).
+6. Code side either updated in the same card or explicitly out of scope.
+7. Nothing touched that the card did not name; nothing named that the card
+   skipped without a comment.
+
+---
+
+## 11. Traps and stale assumptions
+
+- **The old bridge is superseded.** `docs/REDESIGN-CONTEXT.md` §5–§6 describes
+  the Talk-to-Figma MCP bridge and its limitation list (no `figma.variables.*`,
+  no variant-set creation, no `set_stroke_align`, fragile channels). The
+  official remote server does all of it. **Read §5–§6 as history, not
+  instruction.** Task 282's "Figma-UI hands only" framing came from those
+  limits and should be re-scoped against this server.
+- **No undo API.** Bulk edits are applied to a duplicate first.
+- **`whoami` is the identity check** when a tool 403s: wrong Figma account is
+  the usual cause, not a broken file.
+- **A missing font is an account problem**, not a code problem (§4).
+- **Starter-plan quota is paper-thin.** Published table: no read quota on
+  Starter. Empirically fine on 2026-12-04. If the first probe of a session
+  fails with a plan error, escalate instead of retrying.
+- **Figma ≠ content.** A polished frame with placeholder copy is finished
+  design work and unfinished *page* work. Do not close a page card on a frame
+  alone.
+- **The MCP server has no delete tool.** Probe files, duplicates and test
+  frames accumulate — name them `… (safe to delete)` and tell jason.
+
+---
+
+## 12. Who owns what
+
+| Act | Owner |
+| :--- | :--- |
+| File structure, page naming, publishing libraries, renames | jason |
+| New files, deleting files, plan/seat decisions | jason |
+| Cards, sizing against §5, curation, review, Done | PM agent |
+| Figma reads/writes inside a card's scope | Figma agent (opencode) |
+| Svelte implementation of a section | hermes, unless the card says otherwise |
+| Copy and clinical wording | Monica / jason (`owner: jason` cards) |
+| PHI gate | every agent, every write |
+
+**Why a separate agent.** hermes runs on the Hermes APP harness; the Figma
+agent runs in **opencode on this Mac** — that is the machine with the MCP
+server, the browser session and the Figma login. One project, two runtimes, one
+board. Cards are the only handoff channel; do not carry scope in chat.
+
+---
+
+## 13. Open items
+
+1. Record the real `fileKey` for `Primitives` (and for the sections file when it
+   exists) in §2 — jason supplies the URLs.
+2. Mint a dedicated Figma bot user so claims are not made as jason (§6).
+3. Re-scope [lawsonpsych #15](https://vikunja.home.arpa/tasks/282) against the
+   official server: the Card renames and the Button stroke-inside pass are
+   `use_figma` work now, not hand work.
+4. Delete `ml-psych MCP capability probe (safe to delete)` from Figma drafts.
+5. Decide whether `Primitives` gets published as a library (needed for
+   `search_design_system`/Code Connect to be worth anything).
