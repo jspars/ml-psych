@@ -65,8 +65,33 @@ It is used for four things and nothing else:
 
 | File | Purpose | fileKey |
 | :--- | :--- | :--- |
-| `Primitives` | token mirror + Card/Button component sets | _record from URL once jason supplies it_ |
+| `Primitives` | token mirror + Card/Button sheets | **`eoBEQJIflblnY91pRKMn7k`** |
 | `ml-psych (sections)` | section frames, one page per section | _record from URL once it exists_ |
+
+Node map for `Primitives` (verified 2026-12-04): page `0:1` · Button sheet
+`2:2` (`section/light` `2:5`, `section/dark` `2:6`) · Card sheet `11:2`
+(`section/light` `11:5`, `section/dark` `11:6`).
+
+### Current state of `Primitives` (measured 2026-12-04 — do not assume better)
+
+Read directly off the file with `use_figma`:
+
+- **Zero component sets.** Button is **30 loose frames** inside the two section
+  frames (0 components, 32 frames total); Card is **two standalone components**
+  named `Component 1` / `Component 2` (14 frames, 2 components). So the
+  "Variant=…, State=…, Theme=…" names are *frame names*, not variant
+  properties, and **no `Content` variant property exists** — a task that says
+  "confirm the Content variant" is describing something that was never built.
+- **Zero variable collections.** `getLocalVariableCollectionsAsync()` returns
+  `[]`. The `docs/figma/*.json` tokens and typography were **never imported**
+  into this file, so nothing on either sheet can be variable-bound yet.
+- **Unbound fills, and at least one stale colour.** Sampled Card text fills are
+  raw, not bound; one is `#12283D`, the *superseded* indigo that
+  `_tokens.scss` replaced with `--ink-deep #26243A`.
+
+Consequence: **L0 is not done.** Importing the token/typography collections is a
+prerequisite for any L1 card that claims "variables bound", and it comes before
+the renames and restrokes in [lawsonpsych #15](https://vikunja.home.arpa/tasks/282).
 
 Rules:
 
@@ -368,15 +393,25 @@ board. Cards are the only handoff channel; do not carry scope in chat.
 
 ## 13. Open items
 
-1. Record the real `fileKey` for `Primitives` (and for the sections file when it
-   exists) in §2 — jason supplies the URLs. The MCP grant cannot list files
-   (REST `/v1/me` → 403 "Invalid scope") and the desktop browser is not signed
-   into Figma, so the URL is the only route in.
-2. Re-mint the **Figma.js** bot token with task/comment/assignee/bucket scopes
-   (§6) — the user exists, the token cannot read a card.
-3. Re-scope [lawsonpsych #15](https://vikunja.home.arpa/tasks/282) against the
-   official server: the Card renames and the Button stroke-inside pass are
-   `use_figma` work now, not hand work.
-4. Confirm which of the two `jsDesign` teams owns `Primitives`, then publish it
-   as a library on the Professional one (`team::1691604363165728958`) — needed
-   before `search_design_system` or Code Connect is worth anything.
+1. **Import the token collections into `Primitives`** (L0). `tokens.light/dark`
+   and `typography.desktop/mobile` have never been imported — the file has zero
+   variable collections, so no layer can be bound. This blocks every "variables
+   bound" acceptance criterion and comes before the #15 renames. Follow
+   `docs/figma/README.md` exactly: duplicate the mode *first*, then `Import mode`.
+2. **Sections file** — record its `fileKey` when it exists. `Primitives` is
+   recorded (§2); the MCP grant cannot list files (REST `/v1/me` → 403 "Invalid
+   scope") and the desktop browser is not signed into Figma, so a pasted URL is
+   the only route in.
+3. **Figma.js token** — re-minted, but the value on disk is still the revoked
+   one (401). Drop the new token into `~/.secrets/opencode_mcp_keys` line 2, and
+   remember the bot must also be a **member of the project**, not just scoped:
+   the first token looked broken (403 on every route) purely because it was not
+   shared with the project. It is shared now.
+4. Re-scope [lawsonpsych #15](https://vikunja.home.arpa/tasks/282): the Card
+   renames are `use_figma` work, the Button "component set" does not exist (30
+   loose frames), and the Content variant property it asks to confirm was never
+   built. Its stroke-inside pass is real and measurable (`5:10`, `5:11`, `5:14`
+   are 103×46 against the 100×43 target).
+5. Publish `Primitives` as a library on the Professional team
+   (`team::1691604363165728958`) — needed before `search_design_system` or Code
+   Connect is worth anything.
