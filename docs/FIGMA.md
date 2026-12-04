@@ -70,6 +70,11 @@ It is used for four things and nothing else:
 
 Rules:
 
+- **The account is `jason@jspars.com`.** Two teams are named *jsDesign*:
+  `team::1691604363165728958` (Professional, Full seat — the one to use) and
+  `team::1691728043533515997` (starter, View seat). Authorising the MCP through
+  the wrong team, or the wrong *account*, produces a healthy-looking connection
+  with none of the files — always `whoami` first.
 - **One file per purpose, a page per unit.** Never `create_new_file` for a task;
   it lands in drafts and fragments the source of truth. New files are jason's
   hands only.
@@ -247,16 +252,17 @@ goes back to Assigned.
 - **48,000 UTF-8 bytes per call.** If a read is too big, narrow the node.
 - **Rate limits** (`rate-limits-access`): read tools are quota'd, write tools
   (`use_figma`, `create_new_file`, `add_code_connect_map`, `whoami`) are not.
-  The published table gives a Starter plan **no** read quota (Full seat =
-  "—"), yet on 2026-12-04 reads, writes and file creation all succeeded on
-  this account at team `team::1262283393933406782`. Treat the quota as real but
-  unenforced-for-now: **probe once per session** (one `get_metadata`), and if
-  calls start failing with plan/access errors, stop and tell the PM — do not
-  burn a retry loop.
-- **Capability probe, 2026-12-04:** `create_new_file` → ok; `create_session` +
-  `get_metadata` → ok; `use_figma` write (frame + text) → ok. A throwaway file
-  `ml-psych MCP capability probe (safe to delete)` was left in drafts because
-  the server has no delete tool — jason deletes it manually.
+  Our account is **Professional, Full seat** (`jason@jspars.com`, team
+  `team::1691604363165728958`, plan *jsDesign*) → **200 read calls/day, 10/min**.
+  A View seat on the second team (`team::1691728043533515997`, starter) carries
+  only 20/month, so **do not authorise the agent through that team**. Budget a
+  section pass at roughly 10–20 calls: metadata, a few design contexts, a
+  screenshot, the write, then a verify.
+- **Capability probe, 2026-12-04** (on the wrong account, kept only as a
+  record): `create_new_file` → ok; `create_session` + `get_metadata` → ok;
+  `use_figma` write (frame + text) → ok. Re-verified on the correct account once
+  the first real fileKey lands; until then treat write access as proven but
+  untested on `jsDesign`.
 
 ---
 
@@ -363,11 +369,14 @@ board. Cards are the only handoff channel; do not carry scope in chat.
 ## 13. Open items
 
 1. Record the real `fileKey` for `Primitives` (and for the sections file when it
-   exists) in §2 — jason supplies the URLs.
-2. Mint a dedicated Figma bot user so claims are not made as jason (§6).
+   exists) in §2 — jason supplies the URLs. The MCP grant cannot list files
+   (REST `/v1/me` → 403 "Invalid scope") and the desktop browser is not signed
+   into Figma, so the URL is the only route in.
+2. Re-mint the **Figma.js** bot token with task/comment/assignee/bucket scopes
+   (§6) — the user exists, the token cannot read a card.
 3. Re-scope [lawsonpsych #15](https://vikunja.home.arpa/tasks/282) against the
    official server: the Card renames and the Button stroke-inside pass are
    `use_figma` work now, not hand work.
-4. Delete `ml-psych MCP capability probe (safe to delete)` from Figma drafts.
-5. Decide whether `Primitives` gets published as a library (needed for
-   `search_design_system`/Code Connect to be worth anything).
+4. Confirm which of the two `jsDesign` teams owns `Primitives`, then publish it
+   as a library on the Professional one (`team::1691604363165728958`) — needed
+   before `search_design_system` or Code Connect is worth anything.
