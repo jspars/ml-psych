@@ -1,6 +1,6 @@
 <script>
 	import { base } from '$app/paths';
-    import hero_image from "$lib/assets/hero.jpg";
+	import hero_image from '$lib/assets/hero.jpg';
 </script>
 
 <main>
@@ -10,11 +10,9 @@
 			<p class="prose mb-3 text-xl font-light">
 				Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 			</p>
-			<a class="btn btn-primary px-4 w-fit btn-lg" 
-                href="{base}/contact" 
-                role="button">
-                Schedule a Consultation
-            </a>
+			<a class="btn btn-primary px-4 w-fit btn-lg" href="{base}/contact" role="button">
+				Schedule a Consultation
+			</a>
 		</div>
 		<div class="pb-10 mb-10" />
 	</div>

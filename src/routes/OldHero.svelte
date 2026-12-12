@@ -1,5 +1,5 @@
 <script>
-    import { base } from '$app/paths';
+	import { base } from '$app/paths';
 </script>
 
 <section class="hero-section bg-[var(--dark)] p-2 sm:p-5">

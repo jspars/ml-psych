@@ -12,14 +12,14 @@ export const SITE_URL = 'https://lawsonpsych.com';
  * sitemap.xml.
  */
 export const ROUTES = [
-  '',
-  'about',
-  'contact',
-  'faq',
-  'fees_and_insurance',
-  'my_approach',
-  'privacy',
-  'psypact',
-  'publications',
-  'resources'
+	'',
+	'about',
+	'contact',
+	'faq',
+	'fees_and_insurance',
+	'my_approach',
+	'privacy',
+	'psypact',
+	'publications',
+	'resources'
 ];

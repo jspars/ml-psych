@@ -2,11 +2,15 @@
 	import { base } from '$app/paths';
 
 	export let backgroundImage;
-	export let headerText = "Section Header"
-	export let subheaderText = "";
+	export let headerText = 'Section Header';
+	export let subheaderText = '';
 </script>
 
-<header id="page-header" class="page-header d-flex align-items-center" style="background: url('{backgroundImage}') top;">
+<header
+	id="page-header"
+	class="page-header d-flex align-items-center"
+	style="background: url('{backgroundImage}') top;"
+>
 	<div class="container">
 		<div class="row">
 			<div class="">

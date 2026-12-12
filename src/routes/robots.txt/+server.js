@@ -4,15 +4,15 @@ export const prerender = true;
 
 /** @type {import('./$types').RequestHandler} */
 export function GET() {
-  const body = `User-agent: *
+	const body = `User-agent: *
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
-  return new Response(body, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8'
-    }
-  });
+	return new Response(body, {
+		headers: {
+			'Content-Type': 'text/plain; charset=utf-8'
+		}
+	});
 }

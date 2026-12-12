@@ -63,9 +63,9 @@ It is used for four things and nothing else:
 
 ## 2. Files — one design file, no per-task sprawl
 
-| File | Purpose | fileKey |
-| :--- | :--- | :--- |
-| `Primitives` | token mirror + Card/Button sheets | **`eoBEQJIflblnY91pRKMn7k`** |
+| File                  | Purpose                              | fileKey                          |
+| :-------------------- | :----------------------------------- | :------------------------------- |
+| `Primitives`          | token mirror + Card/Button sheets    | **`eoBEQJIflblnY91pRKMn7k`**     |
 | `ml-psych (sections)` | section frames, one page per section | _record from URL once it exists_ |
 
 Node map for `Primitives` (verified 2026-12-04): page `0:1` · Button sheet
@@ -79,14 +79,14 @@ Read directly off the file with `use_figma`:
 - **Zero component sets.** Button is **30 loose frames** inside the two section
   frames (0 components, 32 frames total); Card is **two standalone components**
   named `Component 1` / `Component 2` (14 frames, 2 components). So the
-  "Variant=…, State=…, Theme=…" names are *frame names*, not variant
+  "Variant=…, State=…, Theme=…" names are _frame names_, not variant
   properties, and **no `Content` variant property exists** — a task that says
   "confirm the Content variant" is describing something that was never built.
 - **Zero variable collections.** `getLocalVariableCollectionsAsync()` returns
   `[]`. The `docs/figma/*.json` tokens and typography were **never imported**
   into this file, so nothing on either sheet can be variable-bound yet.
 - **Unbound fills, and at least one stale colour.** Sampled Card text fills are
-  raw, not bound; one is `#12283D`, the *superseded* indigo that
+  raw, not bound; one is `#12283D`, the _superseded_ indigo that
   `_tokens.scss` replaced with `--ink-deep #26243A`.
 
 Consequence: **L0 is not done.** Importing the token/typography collections is a
@@ -95,10 +95,10 @@ the renames and restrokes in [lawsonpsych #15](https://vikunja.home.arpa/tasks/2
 
 Rules:
 
-- **The account is `jason@jspars.com`.** Two teams are named *jsDesign*:
+- **The account is `jason@jspars.com`.** Two teams are named _jsDesign_:
   `team::1691604363165728958` (Professional, Full seat — the one to use) and
   `team::1691728043533515997` (starter, View seat). Authorising the MCP through
-  the wrong team, or the wrong *account*, produces a healthy-looking connection
+  the wrong team, or the wrong _account_, produces a healthy-looking connection
   with none of the files — always `whoami` first.
 - **One file per purpose, a page per unit.** Never `create_new_file` for a task;
   it lands in drafts and fragments the source of truth. New files are jason's
@@ -163,18 +163,18 @@ The Brittany signature is an **image asset**, never a font.
 This is the rule that makes cards writable by an agent and reviewable by a
 human. Every visual unit on this project sits on exactly one rung.
 
-| Level | Name | Examples | Lives in | Figma |
-| :--- | :--- | :--- | :--- | :--- |
-| **L0** | Token | `surface-raised`, `step-3` | `_tokens.scss` → `docs/figma/*.json` | Variables |
-| **L1** | Primitive / atom | Button, Card, Icon | `src/lib/components/primitives/` | component set, own page |
-| **L2** | Compound primitive | Container, Section, Prose | `src/lib/components/primitives/` | frame with slots |
-| **L3** | Section | Hero, ServiceGrid, PageHeader, Faq, CTA | `src/lib/components/sections/` | one frame per breakpoint |
-| **L4** | Page / route | `/faq`, `/fees_and_insurance` | `src/routes/<route>/` | assembled frame, by reference |
-| **L5** | Flow | intake → contact → HushMail | nowhere in Figma Design | FigJam, research only |
+| Level  | Name               | Examples                                | Lives in                             | Figma                         |
+| :----- | :----------------- | :-------------------------------------- | :----------------------------------- | :---------------------------- |
+| **L0** | Token              | `surface-raised`, `step-3`              | `_tokens.scss` → `docs/figma/*.json` | Variables                     |
+| **L1** | Primitive / atom   | Button, Card, Icon                      | `src/lib/components/primitives/`     | component set, own page       |
+| **L2** | Compound primitive | Container, Section, Prose               | `src/lib/components/primitives/`     | frame with slots              |
+| **L3** | Section            | Hero, ServiceGrid, PageHeader, Faq, CTA | `src/lib/components/sections/`       | one frame per breakpoint      |
+| **L4** | Page / route       | `/faq`, `/fees_and_insurance`           | `src/routes/<route>/`                | assembled frame, by reference |
+| **L5** | Flow               | intake → contact → HushMail             | nowhere in Figma Design              | FigJam, research only         |
 
 **The composition rule.** A level-N artifact may only be built from
 level-(N−1) parts. A section is assembled from primitives, never from raw
-rectangles. A page is assembled from section *instances*, never redrawn. If a
+rectangles. A page is assembled from section _instances_, never redrawn. If a
 section needs a part that does not exist yet, that part becomes its own L1/L2
 card and the section card is `blocked: task:<that card>`.
 
@@ -191,7 +191,7 @@ makes sense once three other chunks land.
 - one L2 compound primitive
 - one L3 section (per breakpoint pair; light+dark are modes, not extra cards)
 - one mechanical hygiene pass that touches one rung only (e.g. "restroke the
-  Button variants", "rename the Card sets") — these are *passes*, not ladders,
+  Button variants", "rename the Card sets") — these are _passes_, not ladders,
   and they still name their rung
 - one L4 page assembly, only after every section it needs is `done`
 
@@ -245,6 +245,7 @@ done-when:  <verifiable by a stranger, e.g. "Primitives file shows Card/Light an
 **Out of scope for this card:** <what a reader would otherwise assume>
 
 Acceptance:
+
 - [ ] anatomy matches DESIGN.md §4.2 slot model
 - [ ] variables bound, zero raw hex
 - [ ] screenshot attached to the card
@@ -259,7 +260,7 @@ goes back to Assigned.
 ## 7. Operating the MCP server (gospel-aligned)
 
 - **Session first.** Once the fileKey is known, `create_session(fileKey,
-  description)` before any file tool — for read-only work too. Pass the returned
+description)` before any file tool — for read-only work too. Pass the returned
   `sessionId` unchanged on every later call, including across files.
 - **Skill before tool.** `use_figma` requires the `figma-use` skill loaded
   first; `get_design_context` requires `figma-design-to-code`;
@@ -279,7 +280,7 @@ goes back to Assigned.
 - **Rate limits** (`rate-limits-access`): read tools are quota'd, write tools
   (`use_figma`, `create_new_file`, `add_code_connect_map`, `whoami`) are not.
   Our account is **Professional, Full seat** (`jason@jspars.com`, team
-  `team::1691604363165728958`, plan *jsDesign*) → **200 read calls/day, 10/min**.
+  `team::1691604363165728958`, plan _jsDesign_) → **200 read calls/day, 10/min**.
   A View seat on the second team (`team::1691728043533515997`, starter) carries
   only 20/month, so **do not authorise the agent through that team**. Budget a
   section pass at roughly 10–20 calls: metadata, a few design contexts, a
@@ -294,20 +295,20 @@ goes back to Assigned.
 
 ## 8. Tool allow / deny
 
-| Tool | Policy |
-| :--- | :--- |
-| `get_metadata`, `get_screenshot`, `get_design_context` | **allowed** — the normal read path |
-| `get_variable_defs`, `get_libraries`, `search_design_system` | **allowed** — use before creating anything |
-| `get_comments`, `get_figjam` | allowed (comments are review input) |
-| `use_figma` | **allowed with the `figma-use` skill loaded** |
-| `upload_assets`, `download_assets` | allowed — approved assets only |
-| `create_new_file` | **denied** unless the card says so and jason approved |
-| `create_branch` | denied (Organization/Enterprise only; not our plan) |
-| `generate_image`, `generate_vector_illustration` | **denied** — credits + brand |
+| Tool                                                           | Policy                                                                                         |
+| :------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| `get_metadata`, `get_screenshot`, `get_design_context`         | **allowed** — the normal read path                                                             |
+| `get_variable_defs`, `get_libraries`, `search_design_system`   | **allowed** — use before creating anything                                                     |
+| `get_comments`, `get_figjam`                                   | allowed (comments are review input)                                                            |
+| `use_figma`                                                    | **allowed with the `figma-use` skill loaded**                                                  |
+| `upload_assets`, `download_assets`                             | allowed — approved assets only                                                                 |
+| `create_new_file`                                              | **denied** unless the card says so and jason approved                                          |
+| `create_branch`                                                | denied (Organization/Enterprise only; not our plan)                                            |
+| `generate_image`, `generate_vector_illustration`               | **denied** — credits + brand                                                                   |
 | `generate_figma_design`, `html_to_figma`, `send_code_to_figma` | **denied** — produces flat layers that bypass the design system; the Svelte build is the truth |
-| shaders, generative plugins, `send_figma_design`/Weave/Make | **denied** — out of scope (§1) |
-| `get_code_connect_*`, `add_code_connect_map` | deferred until a component set is stable and published |
-| the old Talk-to-Figma bridge (`talk-to-figma__*`) | **retired** — see §11 |
+| shaders, generative plugins, `send_figma_design`/Weave/Make    | **denied** — out of scope (§1)                                                                 |
+| `get_code_connect_*`, `add_code_connect_map`                   | deferred until a component set is stable and published                                         |
+| the old Talk-to-Figma bridge (`talk-to-figma__*`)              | **retired** — see §11                                                                          |
 
 ---
 
@@ -366,7 +367,7 @@ Before a Figma card leaves Review:
   Starter. Empirically fine on 2026-12-04. If the first probe of a session
   fails with a plan error, escalate instead of retrying.
 - **Figma ≠ content.** A polished frame with placeholder copy is finished
-  design work and unfinished *page* work. Do not close a page card on a frame
+  design work and unfinished _page_ work. Do not close a page card on a frame
   alone.
 - **The MCP server has no delete tool.** Probe files, duplicates and test
   frames accumulate — name them `… (safe to delete)` and tell jason.
@@ -375,15 +376,15 @@ Before a Figma card leaves Review:
 
 ## 12. Who owns what
 
-| Act | Owner |
-| :--- | :--- |
-| File structure, page naming, publishing libraries, renames | jason |
-| New files, deleting files, plan/seat decisions | jason |
-| Cards, sizing against §5, curation, review, Done | PM agent |
-| Figma reads/writes inside a card's scope | Figma agent (opencode) |
-| Svelte implementation of a section | hermes, unless the card says otherwise |
-| Copy and clinical wording | Monica / jason (`owner: jason` cards) |
-| PHI gate | every agent, every write |
+| Act                                                        | Owner                                  |
+| :--------------------------------------------------------- | :------------------------------------- |
+| File structure, page naming, publishing libraries, renames | jason                                  |
+| New files, deleting files, plan/seat decisions             | jason                                  |
+| Cards, sizing against §5, curation, review, Done           | PM agent                               |
+| Figma reads/writes inside a card's scope                   | Figma agent (opencode)                 |
+| Svelte implementation of a section                         | hermes, unless the card says otherwise |
+| Copy and clinical wording                                  | Monica / jason (`owner: jason` cards)  |
+| PHI gate                                                   | every agent, every write               |
 
 **Why a separate agent.** hermes runs on the Hermes APP harness; the Figma
 agent runs in **opencode on this Mac** — that is the machine with the MCP
@@ -398,7 +399,7 @@ board. Cards are the only handoff channel; do not carry scope in chat.
    and `typography.desktop/mobile` have never been imported — the file has zero
    variable collections, so no layer can be bound. This blocks every "variables
    bound" acceptance criterion and comes before the #15 renames. Follow
-   `docs/figma/README.md` exactly: duplicate the mode *first*, then `Import mode`.
+   `docs/figma/README.md` exactly: duplicate the mode _first_, then `Import mode`.
 2. **Sections file** — record its `fileKey` when it exists. `Primitives` is
    recorded (§2); the MCP grant cannot list files (REST `/v1/me` → 403 "Invalid
    scope") and the desktop browser is not signed into Figma, so a pasted URL is

@@ -64,9 +64,7 @@
 
 		h1 {
 			font-size: 2.8rem;
-			
 		}
-
 	}
 
 	.hero .container {
@@ -144,9 +142,9 @@
 		}
 
 		.outline-it {
-		color: white;
-		-webkit-text-fill-color: white; /* Will override color (regardless of order) */
-		-webkit-text-stroke: 1px white;
-	}
+			color: white;
+			-webkit-text-fill-color: white; /* Will override color (regardless of order) */
+			-webkit-text-stroke: 1px white;
+		}
 	}
 </style>
