@@ -1,6 +1,5 @@
 <script>
 	import { base } from '$app/paths';
-	import hero_image from '$lib/assets/hero.jpg';
 </script>
 
 <main>
@@ -14,7 +13,7 @@
 				Schedule a Consultation
 			</a>
 		</div>
-		<div class="pb-10 mb-10" />
+		<div class="pb-10 mb-10"></div>
 	</div>
 </main>
 

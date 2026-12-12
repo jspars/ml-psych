@@ -71,74 +71,10 @@
 		z-index: 1;
 	}
 
-	.hero h2 {
-		margin: 0;
-		font-size: 48px;
-		font-weight: 700;
-		line-height: 1.2;
-		color: #fff;
-		font-family: var(--font-secondary);
-	}
-
-	.hero blockquote {
-		color: #fff;
-		padding-left: 20px;
-		font-size: 15px;
-		font-family: var(--font-default);
-		border-left: 2px solid var(--color-primary);
-		margin: 40px 0;
-	}
-
-	.hero .btn-get-started {
-		font-family: var(--font-secondary);
-		font-weight: 500;
-		font-size: 15px;
-		letter-spacing: 1px;
-		display: inline-block;
-		padding: 12px 30px;
-		border-radius: 50px;
-		transition: 0.5s;
-		color: #fff;
-		background: var(--color-primary);
-	}
-
-	.hero .btn-get-started:hover {
-		background: rgba(86, 184, 230, 0.8);
-	}
-
-	.hero .btn-watch-video {
-		font-size: 16px;
-		transition: 0.5s;
-		margin-left: 25px;
-		color: rgba(255, 255, 255, 0.7);
-		font-weight: 600;
-	}
-
-	.hero .btn-watch-video i {
-		color: var(--color-primary);
-		font-size: 32px;
-		transition: 0.3s;
-		line-height: 0;
-		margin-right: 8px;
-	}
-
-	.hero .btn-watch-video:hover {
-		color: #fff;
-	}
-
-	.hero .btn-watch-video:hover i {
-		color: #82cbed;
-	}
-
 	@media (max-width: 640px) {
 		.hero h1 {
 			font-size: 36px;
 			line-height: 0.75;
-		}
-
-		.hero .btn-get-started,
-		.hero .btn-watch-video {
-			font-size: 13px;
 		}
 
 		.outline-it {

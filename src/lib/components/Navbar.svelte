@@ -1,7 +1,5 @@
 <script>
 	import { base } from '$app/paths';
-
-	import { onMount } from 'svelte';
 </script>
 
 <nav
@@ -18,6 +16,7 @@
 			data-bs-toggle="offcanvas"
 			data-bs-target="#offcanvasNavbarDark"
 			aria-controls="offcanvasNavbarDark"
+			aria-label="Toggle navigation"
 		>
 			<span class="navbar-toggler-icon"></span>
 		</button>
@@ -80,39 +79,11 @@
 		.cta-button {
 			margin-left: 1rem;
 		}
-
-		.vote-banner {
-		}
 	}
 
 	@media only screen and (max-width: 769px) {
 		.cta-button {
 			margin-top: 0.75rem;
-		}
-
-		.vote-banner {
-		}
-	}
-
-	@media only screen and (max-width: 468px) {
-		.vote-banner {
-		}
-	}
-
-	.vote-banner {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		align-content: center;
-		padding: 5px;
-		background: hsla(300, 76%, 72%, 50%);
-		overflow: hidden;
-		height: 5rem;
-		margin: auto;
-		font-weight: 700;
-
-		a {
-			text-decoration: underline;
 		}
 	}
 </style>
