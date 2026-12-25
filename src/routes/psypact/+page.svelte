@@ -33,7 +33,7 @@
 
 		<figure class="psy__figure">
 			<img
-				src="{base}/images/solo-tele-therapist.png"
+				src="{base}/images/solo-tele-therapist.webp"
 				alt="Illustration of a therapist working at a desk in front of a window at night"
 				width="2464"
 				height="1856"

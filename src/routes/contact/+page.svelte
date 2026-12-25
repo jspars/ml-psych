@@ -5,7 +5,7 @@
 <ContactHeader
 	headerText="Contact me"
 	subheaderText=""
-	backgroundImage="/images/contact-header.png"
+	backgroundImage="/images/contact-header.webp"
 />
 
 <section class="container mx-auto max-w-[750px]">

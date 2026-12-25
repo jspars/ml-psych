@@ -42,7 +42,7 @@
 				<img
 					slot="header"
 					class="about__portrait"
-					src="{base}/images/mlawson.jpg"
+					src="{base}/images/mlawson.webp"
 					alt="Monica Lawson, PhD."
 					width="1024"
 					height="1536"
