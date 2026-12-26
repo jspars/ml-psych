@@ -60,6 +60,7 @@
 
 	.nav__link {
 		color: var(--text-muted);
+		font-family: var(--font-ui); /* chrome face */
 		font-size: var(--step--1);
 		font-weight: var(--weight-medium);
 		text-decoration: none;

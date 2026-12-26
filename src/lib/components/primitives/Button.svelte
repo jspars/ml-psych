@@ -78,17 +78,15 @@
 		padding: var(--space-2xs) var(--space-m);
 		border: 0;
 		border-radius: var(--radius-control);
-		font-family: var(--font-body);
+		font-family: var(--font-ui); /* chrome face — buttons are interface */
 		font-size: var(--step-0);
 		font-weight: var(--weight-semibold);
 		line-height: var(--leading-snug);
 		letter-spacing: var(--tracking-normal);
 		text-decoration: none;
 		cursor: pointer;
-		transition:
-			background-color var(--dur-fast) var(--ease-out),
-			border-color var(--dur-fast) var(--ease-out),
-			color var(--dur-fast) var(--ease-out);
+		transition: background-color var(--dur-fast) var(--ease-out),
+			border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 	}
 
 	/* --- primary ---------------------------------------------------------------

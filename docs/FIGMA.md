@@ -144,8 +144,14 @@ Raw palette (the whole of it): `ink #3A3961`, `ink-deep #26243A`,
 `sage #B5B49A`, `sage-deep #65644E`, `cream #E5E3DE`, `paper #F2F1EC`,
 `lavender #8B7FB8`, `lavender-deep #5F5488`, plus `border-strong #7C7A72`.
 
-Faces: **Playfair Display** (display, 600/700) and **Inter** (body, 400/500/600).
-The Brittany signature is an **image asset**, never a font.
+Faces (revised Dec 2026 — typography flip, DESIGN.md §8): **Playfair Display**
+(display, 600/700), **Source Serif 4** (prose voice, 400/500/600) and **Source Sans 3**
+(interface chrome only — nav, buttons, eyebrows, footer meta; 400/500/600). Inter is
+retired from the stack. The Brittany signature is an **image asset**, never a font.
+
+> The two new faces must be uploaded to the Figma account before any text layer can
+> set them (§4 rule below) — that upload is jason's hands; until it happens every
+> `loadFontAsync` for Source Serif 4 / Source Sans 3 fails.
 
 - **Fonts must be uploaded to the Figma account**, not merely installed on the
   Mac. A font that exists only locally is unavailable to the MCP server and
@@ -311,7 +317,7 @@ description)` before any file tool — for read-only work too. Pass the returned
   the zero-LLM driver **`~/.local/bin/figma-mcp`** (speaks MCP streamable-HTTP
   straight to `https://mcp.figma.com/mcp` with the OAuth bearer opencode stored
   in its credential db, refreshes on 401, never prints tokens; `figma-mcp
-  tools|call|whoami`). If an LLM loop is ever unavoidable, pin the cheapest
+tools|call|whoami`). If an LLM loop is ever unavoidable, pin the cheapest
   enabled model and stop at the card's done-when.
 - **Pi is NOT a viable native client, do not retry sign-in.** Figma's dynamic
   client registration (`api.figma.com/v1/oauth/mcp/register`) answers **403**
@@ -433,6 +439,9 @@ only handoff channel; do not carry scope in chat.
    variable collections, so no layer can be bound. This blocks every "variables
    bound" acceptance criterion and comes before the #15 renames. Follow
    `docs/figma/README.md` exactly: duplicate the mode _first_, then `Import mode`.
+   The exports now carry the flipped type stack (48 token paths: `font.family.display`
+   = Playfair Display, `font.family.body` = Source Serif 4, `font.family.ui` =
+   Source Sans 3) — import the current JSON, not an older copy.
 2. **Sections file** — record its `fileKey` when it exists. `Primitives` is
    recorded (§2); the MCP grant cannot list files (REST `/v1/me` → 403 "Invalid
    scope") and the desktop browser is not signed into Figma, so a pasted URL is

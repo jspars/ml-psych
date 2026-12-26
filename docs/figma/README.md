@@ -14,7 +14,7 @@ Two independent layers. Import them as **separate collections**.
 | `tokens.light.json` | Light mode values |
 | `tokens.dark.json`  | Dark mode values  |
 
-Both declare the **same 45 token paths** with the same `$type` per path. That is required:
+Both declare the **same 48 token paths** with the same `$type` per path. That is required:
 Figma only creates a variable when the token exists in _all_ imported files with a
 consistent type.
 

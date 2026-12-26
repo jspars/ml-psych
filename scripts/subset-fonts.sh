@@ -36,8 +36,10 @@ echo "==> Output to $OUT_DIR"
 echo "==> Fetching source fonts"
 curl -sL -o "$WORK_DIR/playfair.ttf" \
   "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
-curl -sL -o "$WORK_DIR/inter.ttf" \
-  "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+curl -sL -o "$WORK_DIR/sourceserif4.ttf" \
+  "https://github.com/google/fonts/raw/main/ofl/sourceserif4/SourceSerif4%5Bopsz%2Cwght%5D.ttf"
+curl -sL -o "$WORK_DIR/sourcesans3.ttf" \
+  "https://github.com/google/fonts/raw/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
 
 # --- Instance + subset + compress --------------------------------------------
 # Playfair Display: display face, only 600 and 700 are used.
@@ -55,20 +57,37 @@ for wght in 600 700; do
     --output-file="$OUT_DIR/playfair-display-$wght.woff2"
 done
 
-# Inter: body face. 400/500/600. The opsz axis is pinned to the text optical
-# size (14) since the site is text-first.
+# Source Serif 4: the prose voice (body copy, card titles, FAQ questions).
+# 400, 500, 600. The opsz axis is pinned to the reading optical size (~18px,
+# the top of the fluid step-0 clamp) since the site is text-first.
 for wght in 400 500 600; do
-  echo "==> Inter $wght"
+  echo "==> Source Serif 4 $wght"
   "$PYTHON" -m fontTools.varLib.instancer \
-    "$WORK_DIR/inter.ttf" wght="$wght" opsz=14 \
-    -o "$WORK_DIR/inter-$wght.ttf" >/dev/null
+    "$WORK_DIR/sourceserif4.ttf" wght="$wght" opsz=18 \
+    -o "$WORK_DIR/sourceserif4-$wght.ttf" >/dev/null
 
   "$PYTHON" -m fontTools.subset \
-    "$WORK_DIR/inter-$wght.ttf" \
+    "$WORK_DIR/sourceserif4-$wght.ttf" \
+    --unicodes="$UNICODES" \
+    --layout-features='kern,liga,calt' \
+    --flavor=woff2 \
+    --output-file="$OUT_DIR/source-serif-4-$wght.woff2"
+done
+
+# Source Sans 3: interface chrome only — nav, buttons, eyebrows, footer meta.
+# 400/500/600.
+for wght in 400 500 600; do
+  echo "==> Source Sans 3 $wght"
+  "$PYTHON" -m fontTools.varLib.instancer \
+    "$WORK_DIR/sourcesans3.ttf" wght="$wght" \
+    -o "$WORK_DIR/sourcesans3-$wght.ttf" >/dev/null
+
+  "$PYTHON" -m fontTools.subset \
+    "$WORK_DIR/sourcesans3-$wght.ttf" \
     --unicodes="$UNICODES" \
     --layout-features='kern,liga,calt,tnum' \
     --flavor=woff2 \
-    --output-file="$OUT_DIR/inter-$wght.woff2"
+    --output-file="$OUT_DIR/source-sans-3-$wght.woff2"
 done
 
 rm -rf "$WORK_DIR"

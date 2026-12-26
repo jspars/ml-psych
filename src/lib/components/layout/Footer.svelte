@@ -53,6 +53,7 @@
 	.site-footer {
 		background-color: var(--surface-inverse);
 		color: var(--text-inverse);
+		font-family: var(--font-ui); /* footer is chrome — meta, legal, links */
 	}
 
 	.site-footer__inner {
