@@ -290,6 +290,28 @@ description)` before any file tool — for read-only work too. Pass the returned
   `use_figma` write (frame + text) → ok. Re-verified on the correct account once
   the first real fileKey lands; until then treat write access as proven but
   untested on `jsDesign`.
+- **Connection record, 2026-12-26.** The connected runtime is **opencode on
+  jserver** (v2.6.7, `~/.local/bin/opencode`; server entry `figma` in
+  `~/.config/opencode/opencode.jsonc`). Auth: `opencode mcp auth figma` —
+  Figma's OAuth with opencode's catalog client id; the callback listener binds
+  jserver loopback on a per-run port, so the operator bridges it with
+  `ssh -N -L <port>:127.0.0.1:<port> -p 9922 js@jserver` and lets the browser
+  redirect ride the tunnel — the proven path, 2026-12-26. Auth codes are
+  single-use and die in about a minute, so never relay a copied callback URL
+  (two such relays expired in flight); the TUI's paste-the-redirect-URL prompt
+  exists for the same window and is only useful inside it. Verified after
+  connecting: `whoami` → `jason@jspars.com`, jsDesign **Full** seat
+  `team::1691604363165728958`; `create_session` + `get_metadata` on the
+  `Primitives` fileKey → ok, no permission errors.
+- **Pi is NOT a viable native client, do not retry sign-in.** Figma's dynamic
+  client registration (`api.figma.com/v1/oauth/mcp/register`) answers **403**
+  to any client outside their MCP catalog (probed 2026-12-26); their docs gate
+  new clients behind a waitlist form. A Pi MCP server pointed at
+  `https://mcp.figma.com/mcp` therefore parks in `signIn` forever. The
+  waitlist is not being pursued (jason, 2026-12-26). Read-only stopgap while
+  this stands: Figma REST API + a personal access token at
+  `~/.secrets/figma-pat` (0600) — file/node reads and rendered images, no
+  canvas writes.
 
 ---
 
@@ -381,15 +403,16 @@ Before a Figma card leaves Review:
 | File structure, page naming, publishing libraries, renames | jason                                  |
 | New files, deleting files, plan/seat decisions             | jason                                  |
 | Cards, sizing against §5, curation, review, Done           | PM agent                               |
-| Figma reads/writes inside a card's scope                   | Figma agent (opencode)                 |
+| Figma reads/writes inside a card's scope                   | Figma agent (opencode on jserver)      |
 | Svelte implementation of a section                         | hermes, unless the card says otherwise |
 | Copy and clinical wording                                  | Monica / jason (`owner: jason` cards)  |
 | PHI gate                                                   | every agent, every write               |
 
 **Why a separate agent.** hermes runs on the Hermes APP harness; the Figma
-agent runs in **opencode on this Mac** — that is the machine with the MCP
-server, the browser session and the Figma login. One project, two runtimes, one
-board. Cards are the only handoff channel; do not carry scope in chat.
+agent runs in **opencode — on jserver since 2026-12-26** (the Mac lost sshd and
+is unreachable; jserver is where the agents live, and opencode is the runtime
+Figma's catalog admits). One project, two runtimes, one board. Cards are the
+only handoff channel; do not carry scope in chat.
 
 ---
 
