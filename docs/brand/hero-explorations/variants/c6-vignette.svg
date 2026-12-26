@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360"><defs>
+<pattern id="dv6" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="#65644E"/></pattern>
+<radialGradient id="vg6" cx="0.5" cy="0.5" r="0.5"><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="vm6"><rect width="640" height="360" fill="url(#vg6)"/></mask>
+</defs>
+<rect width="640" height="360" fill="#E5E3DE"/>
+<g mask="url(#vm6)" opacity="0.6">
+<ellipse cx="320" cy="180" rx="200" ry="150" fill="url(#dv6)"/>
+<ellipse cx="345" cy="196" rx="140" ry="105" fill="#3A3961" opacity="0.35"/>
+</g>
+<ellipse cx="320" cy="180" rx="205" ry="155" fill="none" stroke="#B5B49A" stroke-width="1.5" opacity="0.7"/></svg>

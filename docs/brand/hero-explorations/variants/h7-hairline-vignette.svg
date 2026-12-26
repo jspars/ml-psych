@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900"><defs>
+<pattern id="dv" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.2" fill="#E5E3DE"/></pattern>
+<radialGradient id="vg" cx="0.5" cy="0.45" r="0.5"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="vm"><rect width="1440" height="900" fill="url(#vg)"/></mask>
+</defs>
+<rect width="1440" height="900" fill="#26243A"/>
+<g mask="url(#vm)" opacity="0.5">
+<ellipse cx="720" cy="430" rx="430" ry="340" fill="url(#dv)"/>
+<ellipse cx="760" cy="470" rx="300" ry="240" fill="#65644E" opacity="0.5"/>
+</g>
+<text x="90" y="560" font-family="DejaVu Serif" font-size="250" fill="none" stroke="#E5E3DE" stroke-width="2.5" letter-spacing="6">THERAPY</text>
+<rect x="90" y="640" width="1260" height="1.5" fill="#E5E3DE" opacity="0.5"/>
+<text x="610" y="700" font-family="DejaVu Sans" font-size="22" letter-spacing="10" fill="#E5E3DE" opacity="0.8">HAIRLINE REGISTER &#183; DUOTONE VIGNETTE</text>
+<text x="90" y="120" font-family="DejaVu Sans" font-size="20" letter-spacing="8" fill="#B5B49A">STROKE-ONLY DISPLAY OVER TEXTURE</text></svg>
