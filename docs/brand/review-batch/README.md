@@ -48,6 +48,8 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 | --- | --- |
 | `t3-wiremesh-shards` | med-low-poly sliver-fan canopy, faceted tube trunk, seed 51 (replaces the burned 90s-CAD t1) |
 | `t4-wiremesh-dense` | denser web + root flare variant, seed 64 (replaces t2) |
+| `t5-wiremesh-full-facets` | full facet-crown tree (jason ref 2 DNA): recursive limbs, continuous fan-mesh canopy, stretched edge silhouette, seed 77 |
+| `t6-wiremesh-dense-bonsai` | dense-mesh bonsai (jason ref 1 DNA): two-layer fan canopy, weave trunk, root rungs, hanging pods, seed 88 |
 
 (t1/t2 removed: "too 90s computer-graphic/CAD".)
 
