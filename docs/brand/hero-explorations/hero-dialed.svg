@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <pattern id="dither" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1" fill="#3A3961"/></pattern>
+    <path id="ring" d="M 0,-64 A 64,64 0 1,1 -0.1,-64"/>
+  </defs>
+  <rect width="1440" height="900" fill="#F2F1EC"/>
+  <!-- atmosphere: faded dither wash, barely visible -->
+  <rect width="1440" height="900" fill="url(#dither)" opacity="0.025"/>
+  <!-- single soft shape, bottom-left -->
+  <rect x="-140" y="620" width="620" height="420" rx="48" fill="#B5B49A" opacity="0.16" transform="rotate(-8 170 830)"/>
+  <!-- giant glyph crop bleeding off top-right, token-faded -->
+  <text x="900" y="520" font-family="DejaVu Serif" font-size="880" font-weight="bold" fill="#8B7FB8" opacity="0.07">&#8220;</text>
+  <!-- calm hero, unchanged hierarchy -->
+  <text x="120" y="180" font-family="DejaVu Sans" font-size="20" letter-spacing="10" fill="#65644E">LAWSON PSYCHOTHERAPY &#183; RICHMOND, VA</text>
+  <text x="118" y="300" font-family="DejaVu Serif" font-size="72" fill="#26243A">Affirming psychodynamic</text>
+  <text x="118" y="382" font-family="DejaVu Serif" font-size="72" fill="#26243A">therapy, in person and online</text>
+  <rect x="120" y="430" width="640" height="4" fill="#E5E3DE"/>
+  <text x="120" y="490" font-family="DejaVu Sans" font-size="22" fill="#3A3961">Prose column stays constrained to the measure &#8212; copy owner-approved.</text>
+  <rect x="120" y="540" width="220" height="56" rx="8" fill="#5F5488"/>
+  <text x="168" y="575" font-family="DejaVu Sans" font-size="20" fill="#F2F1EC">Get in touch</text>
+  <rect x="360" y="540" width="220" height="56" rx="8" fill="none" stroke="#3A3961" stroke-width="2"/>
+  <text x="404" y="575" font-family="DejaVu Sans" font-size="20" fill="#3A3961">My approach</text>
+  <!-- trust ring badge (ref 1 transplant): circular micro-type -->
+  <g transform="translate(1230,220)">
+    <circle r="52" fill="none" stroke="#65644E" stroke-width="1"/>
+    <text font-family="DejaVu Sans" font-size="13" letter-spacing="4" fill="#65644E"><textPath xlink:href="#ring">LICENSED IN VA &amp; PA &#183; PSYPACT &#174; &#183; SINCE 2012 &#183;</textPath></text>
+    <text y="8" text-anchor="middle" font-family="DejaVu Serif" font-size="30" fill="#26243A">ML</text>
+  </g>
+</svg>

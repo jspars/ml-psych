@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<rect width="1440" height="900" fill="#26243A"/>
+<text x="1080" y="820" font-family="DejaVu Serif" font-size="760" font-weight="bold" fill="#F2F1EC" opacity="0.05">L</text>
+<text x="120" y="150" font-family="DejaVu Sans" font-size="26" letter-spacing="14" fill="#B5B49A">EVENING SESSIONS AVAILABLE</text>
+<text x="110" y="420" font-family="DejaVu Serif" font-size="250" font-weight="bold" fill="#E5E3DE">THERAPY</text>
+<text x="110" y="640" font-family="DejaVu Serif" font-size="250" font-weight="bold" fill="#8B7FB8">AS CRAFT</text>
+<rect x="110" y="700" width="520" height="6" fill="#65644E"/>
+<g font-family="DejaVu Sans" font-size="16" letter-spacing="3" fill="#B5B49A"><text x="1180" y="120">VA &#183; PA LICENSED</text><text x="1180" y="146">PSYPACT &#174;</text><line x1="1180" y1="160" x2="1320" y2="160" stroke="#B5B49A" stroke-width="1"/></g>
+<rect width="1440" height="900" filter="url(#g)" opacity="0.06"/></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="360" viewBox="0 0 640 360"><defs>
+<pattern id="od" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#65644E"/><rect x="4" y="4" width="4" height="4" fill="#65644E"/></pattern>
+<mask id="odm"><rect width="640" height="360" fill="#fff" opacity="0.9"/><rect width="640" height="360" fill="url(#fade1)"/></mask>
+<linearGradient id="fade1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+</defs>
+<rect width="640" height="360" fill="#E5E3DE"/>
+<g opacity="0.85"><rect width="640" height="360" fill="url(#od)" clip-path="none" style="display:none"/></g>
+<clipPath id="bc"><path d="M40,300 C60,180 160,90 300,80 C440,70 560,150 600,260 C640,370 560,470 420,490 C280,510 120,470 70,400 C50,370 35,340 40,300 Z" transform="translate(30,20) scale(0.92)"/></clipPath>
+<g clip-path="url(#bc)"><rect width="640" height="360" fill="#E5E3DE"/><rect width="640" height="360" fill="url(#od)" opacity="0.75"/></g>
+<path d="M40,300 C60,180 160,90 300,80 C440,70 560,150 600,260 C640,370 560,470 420,490 C280,510 120,470 70,400 C50,370 35,340 40,300 Z" transform="translate(30,20) scale(0.92)" fill="none" stroke="#65644E" stroke-width="2" opacity="0.6"/></svg>

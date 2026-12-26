@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900"><defs>
+<radialGradient id="m1" cx="0.2" cy="0.25" r="0.55"><stop offset="0" stop-color="#8B7FB8" stop-opacity="0.20"/><stop offset="1" stop-color="#8B7FB8" stop-opacity="0"/></radialGradient>
+<radialGradient id="m2" cx="0.85" cy="0.75" r="0.6"><stop offset="0" stop-color="#B5B49A" stop-opacity="0.28"/><stop offset="1" stop-color="#B5B49A" stop-opacity="0"/></radialGradient>
+<radialGradient id="m3" cx="0.6" cy="0.1" r="0.4"><stop offset="0" stop-color="#5F5488" stop-opacity="0.12"/><stop offset="1" stop-color="#5F5488" stop-opacity="0"/></radialGradient>
+<pattern id="dt" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1" fill="#3A3961"/></pattern>
+</defs>
+<rect width="1440" height="900" fill="#F2F1EC"/>
+<rect width="1440" height="900" fill="url(#m1)"/><rect width="1440" height="900" fill="url(#m2)"/><rect width="1440" height="900" fill="url(#m3)"/>
+<rect width="1440" height="900" fill="url(#dt)" opacity="0.02"/>
+<text x="120" y="200" font-family="DejaVu Sans" font-size="20" letter-spacing="10" fill="#65644E">LAWSON PSYCHOTHERAPY &#183; RICHMOND, VA</text>
+<text x="118" y="330" font-family="DejaVu Serif" font-size="76" fill="#26243A">Therapy that honors</text>
+<text x="118" y="420" font-family="DejaVu Serif" font-size="76" fill="#26243A">how you came to be</text>
+<rect x="120" y="470" width="640" height="4" fill="#E5E3DE"/>
+<text x="120" y="530" font-family="DejaVu Sans" font-size="22" fill="#3A3961">Prose column constrained to the measure; wash never touches contrast.</text></svg>
