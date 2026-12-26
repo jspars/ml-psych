@@ -50,8 +50,13 @@
 	// ---------------------------------------------------------------------------
 	// Typography
 	// ---------------------------------------------------------------------------
+	// Three-face system (decision 2026-12-26): Playfair carries display, a book
+	// serif carries the prose voice, a humanist sans carries interface chrome
+	// (nav, buttons, eyebrows, footer meta). Serif dominates the page; sans is
+	// texture, never the voice.
 	--font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-	--font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+	--font-ui: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
 	// Fluid type scale (1.25 ratio, clamped between mobile and desktop)
 	--step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);

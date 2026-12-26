@@ -360,8 +360,13 @@
 			},
 			"body": {
 				"$type": "fontFamily",
-				"$value": "Inter",
-				"$description": "Subset WOFF2, weights 400 + 500 + 600"
+				"$value": "Source Serif 4",
+				"$description": "Prose voice — subset WOFF2, weights 400 + 500 + 600 (decision 2026-12-26: serif body, sans chrome)"
+			},
+			"ui": {
+				"$type": "fontFamily",
+				"$value": "Source Sans 3",
+				"$description": "Interface chrome only (nav, buttons, eyebrows, footer meta) — subset WOFF2, weights 400 + 500 + 600"
 			}
 		},
 		"weight": {

@@ -170,15 +170,17 @@ system) persisted in `localStorage`.
 
 ### 3.2 Typography
 
-Two roles, matching the card.
+Three faces, three roles (revised Dec 2026 — see §8): the serif carries the voice,
+the sans is chrome only.
 
-| Role    | Face                 | Use             | Weights       |
-| ------- | -------------------- | --------------- | ------------- |
-| Display | **Playfair Display** | Wordmark, `h1`  | 600, 700      |
-| Body    | **Inter**            | Everything else | 400, 500, 600 |
+| Role      | Token            | Face                 | Use                                                 | Weights       |
+| --------- | ---------------- | -------------------- | --------------------------------------------------- | ------------- |
+| Display   | `--font-display` | **Playfair Display** | Wordmark, `h1`, `h2`                                | 600, 700      |
+| Prose     | `--font-body`    | **Source Serif 4**   | All body copy, card titles, FAQ questions           | 400, 600      |
+| UI chrome | `--font-ui`      | **Source Sans 3**    | Nav links, buttons, `h5`/`h6` eyebrows, footer meta | 400, 500, 600 |
 
 - Self-hosted, **WOFF2**, **subset to Latin**.
-- `font-display: swap`; preload the body face only.
+- `font-display: swap`; preload the prose face only (it renders above the fold).
 - Fluid type scale via `clamp()`.
 
 > **Script face (signature):** the card uses **Brittany** (Typesenses), which is a
@@ -413,6 +415,16 @@ page and to read naturally as a footer link.
 - **Script face:** Brittany is commercial and not web-licensed — the signature is
   an image asset instead. No script font in the stack.
 - **Existing `/privacy`:** copy stays exactly as-is; the page is restyled to match.
+- **Typography flip (Dec 2026, jason):** the body voice moved from Inter to a book
+  serif (**Source Serif 4**), with **Source Sans 3** confined to interface chrome
+  (nav, buttons, eyebrow labels, footer meta) and Playfair Display kept as display.
+  Rationale: an all-sans page read as unprofessional to the practice owner, while a
+  full-serif page reads as a legal brief; the split puts the trustworthy serif in
+  charge of every paragraph and keeps the deliberate sans/serif contrast as texture.
+  Alternates on the bench if the owner prefers them after seeing comps: Lora, or
+  Literata, both for prose — a swap is two lines in `_tokens.scss` plus a re-run of
+  `scripts/subset-fonts.sh`. The old Inter faces are removed from the pipeline;
+  restore by reverting this commit pair if ever needed.
 - **Netlify deploy previews:** enabled for `redesign/theme` so the redesign can be
   reviewed at a live URL without touching production.
 - **Bootstrap:** loaded from CDN in `app.html`, not via `package.json` — which is
