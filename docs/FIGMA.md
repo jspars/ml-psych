@@ -68,11 +68,23 @@ It is used for four things and nothing else:
 | `Primitives`          | token mirror + Card/Button sheets    | **`eoBEQJIflblnY91pRKMn7k`**     |
 | `ml-psych (sections)` | section frames, one page per section | _record from URL once it exists_ |
 
-Node map for `Primitives` (verified 2026-12-04): page `0:1` · Button sheet
-`2:2` (`section/light` `2:5`, `section/dark` `2:6`) · Card sheet `11:2`
-(`section/light` `11:5`, `section/dark` `11:6`).
+Node map for `Primitives` (verified 2026-12-04; additions 2026-12-26): page `0:1` ·
+Button sheet `2:2` (`section/light` `2:5`, `section/dark` `2:6`) · Card sheet `11:2`
+(`section/light` `11:5`, `section/dark` `11:6`) · variable collection "Colors, Space,
+Radius, Layout" `30:2` (modes Light `30:0`, Dark `30:1`) · page `Containers` `41:2` ·
+page `Content Elements` `45:36` · page `Practice Elements` `49:6`.
 
 ### Current state of `Primitives` (measured 2026-12-04 — do not assume better)
+
+> **Update 2026-12-26:** the bullets below are history where noted. The colors/space/
+radius/layout collection is imported (`30:2`, Light+Dark — [lawsonpsych
+> #29](https://vikunja.home.arpa/tasks/452)); the Button+Card sheets are bound to it
+> ([#31](https://vikunja.home.arpa/tasks/454), in Review); kit pages Containers /
+> Content Elements / Practice Elements exist ([#32](https://vikunja.home.arpa/tasks/455),
+> [#33](https://vikunja.home.arpa/tasks/456),
+> [#36](https://vikunja.home.arpa/tasks/459), in Review). The typography collection is
+> still outstanding ([#30](https://vikunja.home.arpa/tasks/453)) — type-scale steps
+> cannot mode-bind until it lands.
 
 Read directly off the file with `use_figma`:
 
@@ -434,12 +446,13 @@ only handoff channel; do not carry scope in chat.
 
 ## 13. Open items
 
-1. **Import the token collections into `Primitives`** (L0). `tokens.light/dark`
-   and `typography.desktop/mobile` have never been imported — the file has zero
-   variable collections, so no layer can be bound. This blocks every "variables
-   bound" acceptance criterion and comes before the #15 renames. Follow
-   `docs/figma/README.md` exactly: duplicate the mode _first_, then `Import mode`.
-   The exports now carry the flipped type stack (48 token paths: `font.family.display`
+1. **Import the token collections into `Primitives`** (L0) — half done. The
+   colors/space/radius/layout collection landed 2026-12-26 (`30:2`, Light+Dark;
+   [lawsonpsych #29](https://vikunja.home.arpa/tasks/452), accepted by jason). The
+   **typography collection is still outstanding** ([#30](https://vikunja.home.arpa/tasks/453)): `typography.desktop/mobile`
+   have never been imported, so `type/size/*` steps cannot mode-bind yet. Same
+   procedure per `docs/figma/README.md`: duplicate the mode _first_, then
+   `Import mode`. The exports carry the flipped type stack (`font.family.display`
    = Playfair Display, `font.family.body` = Source Serif 4, `font.family.ui` =
    Source Sans 3) — import the current JSON, not an older copy.
 2. **Sections file** — record its `fileKey` when it exists. `Primitives` is
