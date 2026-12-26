@@ -25,14 +25,22 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 | `c2-contours` | quietest tile, safe default |
 | `c6-vignette` | duotone dither oval; pending |
 
-## flora/ — procedural organic language (seeded math, reproducible)
+## flora/ — botanical language (seeded math, reproducible)
+| File | Status (jason verdicts) |
+| --- | --- |
+| `p2-phyllotaxis` | KEEP AS SPICE — "nice, use it (and/or similar) when called for" |
+| `f1-pothos-corner` | pixel-foliage corner accent, subtle (Pablo-Torre-style dotted leaves, muted) |
+| `f2-pothos-pot-stipple` | potted pothos study, trails from rim |
+| `f3-pothos-stipple-border` | left-edge stippled border study |
+| `f4-pothos-stipple-field` | full-bleed spice field, third opacity |
+
+(p1/p3/p6 moved to `reference/`: jason 2026-12-26 — "none of the vine/tree stuff worked… like binary-search trees"; superseded by the stippled pothos family above.)
+
+## setpiece/ — display art direction
 | File | Note |
 | --- | --- |
-| `p1-procedural-tree` | recursive branching L-system v1, seed 42 |
-| `p2-phyllotaxis` | golden-angle dot field |
-| `p3-vineyard-rows` | seeded shrubs in perspective, seed 7 |
-| `p4-geometric-abstract` | angular geometry study (chevron stack + blocks) |
-| `p6-vine-border` | conservative botanical edge border concept |
+| `t1-wireframe-tree` | procedural low-poly pine wireframe: meridian-tube trunk + contour cushion pads, seed 21 |
+| `t2-wireframe-tree-silhouette` | denser-mesh variant, seed 33, lavender accent contour |
 
 ## reference/ — kept for context, not selected
 | File | Why here |
@@ -42,6 +50,7 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 | `h6-spec-dimensions` | spec-sheet form jason is a fan of; adoption undecided |
 | `c1-dither-blob` | **explicitly unresolved** — never passed nor burned; awaiting jason |
 | `c4-flat-stack` | source of the pattern idea; superseded by p4 but unburned |
+| `p1-procedural-tree`, `p3-vineyard-rows`, `p6-vine-border` | verdict "worked? no" — binary-search trees vs wanted subtle pothos; kept for lineage, not selected |
 
 ## Passed / dead (not here, recorded on #460)
 h8-mosaic-grid (passed twice), c4b-amorphous-field + c5b-sprig-bold (burned round 6), log4-blob + log5-footdot (trashed), h1/h7 originals + h9 original (superseded by improved variants, remain in `hero-explorations/variants/` as archive).
