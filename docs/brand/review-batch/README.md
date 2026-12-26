@@ -15,8 +15,12 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 ## identity/ — wordmark device + 1:1 logo shortlist
 | File | Status |
 | --- | --- |
-| `h9a-same-plane` / `h9b-intentional-step` | alignment pair for the block-L wordmark; jason picks which intentionality |
-| `log1-stamp`, `log2-halftone`, `log3-misreg` | logo shortlist ("much closer"); refinement pass pending |
+| `h9a-same-plane` | SELECTED direction — "same plane is better" |
+| `log1-stamp` | keeper finalist |
+| `log2-halftone` | keeper, **leader in the clubhouse** |
+| `log3-misreg` | keeper, close second |
+
+(h9b-intentional-step: "looks silly/broken af" → moved to `reference/`.)
 
 ## tiles/ — 16:9 service-card-top candidates
 | File | Status |
@@ -29,18 +33,23 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 | File | Status (jason verdicts) |
 | --- | --- |
 | `p2-phyllotaxis` | KEEP AS SPICE — "nice, use it (and/or similar) when called for" |
-| `f1-pothos-corner` | pixel-foliage corner accent, subtle (Pablo-Torre-style dotted leaves, muted) |
-| `f2-pothos-pot-stipple` | potted pothos study, trails from rim |
-| `f3-pothos-stipple-border` | left-edge stippled border study |
-| `f4-pothos-stipple-field` | full-bleed spice field, third opacity |
+| `p3-vineyard-rows` | backdrop-only per jason ("only one close to usable… already obfuscated a bit"); needs an obfuscation pass before any use |
+| `p4-geometric-abstract` | "not terrible"; caveat noted — swatches read palette-demo-ish |
+| `f1-pothos-corner` | **YES** — keep paired with its hi-res sibling |
+| `f1b-pothos-corner-hires` | second variant: finer stipple cell (4.5) + vertical fade mask |
+| `f3-pothos-stipple-border` | "not bad, too noisy" → superseded by f3b |
+| `f3b-pothos-border-faded` | iteration II: finer stipple, per-cluster alpha jitter, white-fade mask, lower opacity |
+| `f4-pothos-stipple-field` | "good good" — kept |
 
-(p1/p3/p6 moved to `reference/`: jason 2026-12-26 — "none of the vine/tree stuff worked… like binary-search trees"; superseded by the stippled pothos family above.)
+(`p1-procedural-tree` and `p6-vine-border`: burned/deleted this round — "too procedural" / explicit burn. `f2-pothos-pot-stipple`: "nah" → moved to `reference/`.)
 
 ## setpiece/ — display art direction
-| File | Note |
+| File | Status |
 | --- | --- |
-| `t1-wireframe-tree` | procedural low-poly pine wireframe: meridian-tube trunk + contour cushion pads, seed 21 |
-| `t2-wireframe-tree-silhouette` | denser-mesh variant, seed 33, lavender accent contour |
+| `t3-wiremesh-shards` | med-low-poly sliver-fan canopy, faceted tube trunk, seed 51 (replaces the burned 90s-CAD t1) |
+| `t4-wiremesh-dense` | denser web + root flare variant, seed 64 (replaces t2) |
+
+(t1/t2 removed: "too 90s computer-graphic/CAD".)
 
 ## reference/ — kept for context, not selected
 | File | Why here |
@@ -50,10 +59,11 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 | `h6-spec-dimensions` | spec-sheet form jason is a fan of; adoption undecided |
 | `c1-dither-blob` | **explicitly unresolved** — never passed nor burned; awaiting jason |
 | `c4-flat-stack` | source of the pattern idea; superseded by p4 but unburned |
-| `p1-procedural-tree`, `p3-vineyard-rows`, `p6-vine-border` | verdict "worked? no" — binary-search trees vs wanted subtle pothos; kept for lineage, not selected |
+| `f2-pothos-pot-stipple` | jason: "nah" → reference |
+| `h9b-intentional-step` | "looks silly/broken af" → reference; h9a same-plane selected instead |
 
 ## Passed / dead (not here, recorded on #460)
-h8-mosaic-grid (passed twice), c4b-amorphous-field + c5b-sprig-bold (burned round 6), log4-blob + log5-footdot (trashed), h1/h7 originals + h9 original (superseded by improved variants, remain in `hero-explorations/variants/` as archive).
+h8-mosaic-grid (passed twice), c4b-amorphous-field + c5b-sprig-bold (burned round 6), log4-blob + log5-footdot (trashed), p1-procedural-tree + p6-vine-border (burned round 8: "too procedural" / explicit burn), t1/t2 wireframes (removed round 8: "too 90s CAD"), h9b (round 8), f2 (round 8), h1/h7 originals + h9 original (superseded, remain archived in `hero-explorations/variants/`).
 
 ## Provenance
 Exploration commits on `redesign/tokens`: `fd928b9` → `05c993b` → `680728f` → `2ac02ac` → `3b1fd3c` → reorg commit (this folder). Card attachments on #460 cannot be deleted server-side; this tree plus #460's comments are the status of record.
