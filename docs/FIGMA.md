@@ -303,6 +303,16 @@ description)` before any file tool — for read-only work too. Pass the returned
   connecting: `whoami` → `jason@jspars.com`, jsDesign **Full** seat
   `team::1691604363165728958`; `create_session` + `get_metadata` on the
   `Primitives` fileKey → ok, no permission errors.
+- **Cost rule, 2026-12-26 (jason): bite-size only, no open-ended agent loops.**
+  The MCP calls themselves are free (quota-capped reads); the ~$20–30 a prior
+  Figma run burned was hosted-model agent-loop spend around them. So: one card
+  = one bite with an enumerated call plan posted as a comment before executing;
+  reads per bite stay inside the §7 10–20 call budget; execution goes through
+  the zero-LLM driver **`~/.local/bin/figma-mcp`** (speaks MCP streamable-HTTP
+  straight to `https://mcp.figma.com/mcp` with the OAuth bearer opencode stored
+  in its credential db, refreshes on 401, never prints tokens; `figma-mcp
+  tools|call|whoami`). If an LLM loop is ever unavoidable, pin the cheapest
+  enabled model and stop at the card's done-when.
 - **Pi is NOT a viable native client, do not retry sign-in.** Figma's dynamic
   client registration (`api.figma.com/v1/oauth/mcp/register`) answers **403**
   to any client outside their MCP catalog (probed 2026-12-26); their docs gate
