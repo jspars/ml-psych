@@ -43,6 +43,15 @@ Each item ships as `.svg` (source of truth, deterministic — no generative mode
 
 (`p1-procedural-tree` and `p6-vine-border`: burned/deleted this round — "too procedural" / explicit burn. `f2-pothos-pot-stipple`: "nah" → moved to `reference/`.)
 
+## artifacts/ — composable detail pieces, same wiremesh grammar
+| File | Status |
+| --- | --- |
+| `a1-wire-hanging-vines` | hanging vine strands: segmented droops + facet-fan leaves, seed 201 |
+| `a2-wire-pod-mobile` | weave-ring prisms on an angular rail + end fans, seed 212 |
+| `a3-wire-corner-trail` | angular bracket + two drooping wire vines, shown against placeholder type, seed 223 |
+
+(first cut used organic outline-heart leaves; rebuilt to med-low-poly wiremesh grammar per jason.)
+
 ## setpiece/ — display art direction
 | File | Status |
 | --- | --- |
